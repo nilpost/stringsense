@@ -1,0 +1,20 @@
+# StringSense
+
+StringSense is a free visual online guitar tuner that runs in the browser and uses a computer or iPhone microphone.
+
+## Canonical pages
+
+- English: https://tuner.postiusgroup.com/en
+- Español: https://tuner.postiusgroup.com/es
+- 日本語: https://tuner.postiusgroup.com/ja
+
+## Supported instruments and tunings
+
+- Classical, acoustic, and electric guitar
+- Standard tuning: E2 A2 D3 G3 B3 E4
+- Drop D: D2 A2 D3 G3 B3 E4
+- Half step down: E-flat2 A-flat2 D-flat3 G-flat3 B-flat3 E-flat4
+
+## Privacy
+
+Pitch detection happens locally in the browser. StringSense does not record or upload microphone audio.

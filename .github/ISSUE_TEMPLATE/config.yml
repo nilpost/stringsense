@@ -1,0 +1,16 @@
+# Suggestions and bug reports live in a separate public repository so that
+# reporting a problem never requires access to the application source.
+blank_issues_enabled: false
+
+contact_links:
+  - name: Suggest an improvement
+    url: https://github.com/nilpost/stringsense-feedback/issues/new?labels=suggestion
+    about: Ideas for new tunings, languages, or features go to the public feedback inbox.
+
+  - name: Report a bug
+    url: https://github.com/nilpost/stringsense-feedback/issues/new?labels=bug
+    about: Something not working? Report it in the public feedback inbox — or use the Suggestions & bugs button in the app, which fills in the details for you.
+
+  - name: Report a security vulnerability
+    url: https://github.com/nilpost/stringsense/security/advisories/new
+    about: Please report security issues privately, not as a public issue.
