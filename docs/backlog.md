@@ -228,7 +228,8 @@ source of qualified search traffic and depends on nothing else shipping first.
 
 ### 17. Add product analytics and Search Console
 
-There is no measurement of any kind today, so every change is unfalsifiable.
+Only page visits and loading speed are measured today, through Cloudflare Web
+Analytics, so changes to the tuner itself are unfalsifiable.
 Verify the domain in Google Search Console, submit the sitemap, and add
 privacy-respecting analytics for one funnel: page view → microphone permission
 granted → first string tuned. Update the README and FAQ privacy sections if

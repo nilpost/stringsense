@@ -119,7 +119,9 @@ translation.
   scaffolding from the project template. Nothing used it, so it was removed.
 - **No authentication.** A ChatGPT sign-in helper shipped with the same
   template and was never referenced; it was removed too.
-- **No analytics.** Nothing is measured today. Adding product analytics is a
-  backlog item, and would need a privacy note in the README and the FAQ.
+- **No product analytics.** The code measures nothing. Cloudflare adds its Web
+  Analytics script to the live website, which reports page visits and loading
+  speed only. Product analytics is a backlog item, and would need a privacy
+  note in the README and the FAQ.
 - **No state manager.** Preferences live in `useState` in one shell component
   and are persisted through `lib/preferences.ts`.

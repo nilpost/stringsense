@@ -129,7 +129,9 @@ app does happens in the browser.
 ## Privacy
 
 - Microphone audio is analyzed on-device and never transmitted or stored.
-- No analytics, cookies, or third-party trackers are loaded.
+- The app's own code loads no analytics, cookies, or ad trackers.
+- The live website is served through Cloudflare, which adds its Web Analytics
+  script to count page visits and measure loading speed. It receives no audio.
 - The only data persisted is four interface preferences in `localStorage`:
   language, theme, guitar type, and tuning.
 - The feedback form composes a GitHub issue in the browser and opens it in a new

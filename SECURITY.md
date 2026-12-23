@@ -44,4 +44,6 @@ That narrows the realistic attack surface to:
 ## What StringSense stores
 
 Four interface preferences in `localStorage` — language, theme, guitar type, and
-tuning. No cookies, no analytics, no third-party scripts, and no audio.
+tuning. No cookies and no audio. The app's own code includes no analytics or
+third-party scripts, but Cloudflare adds its Web Analytics script to pages on
+the live website.
