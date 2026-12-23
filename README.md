@@ -27,7 +27,7 @@ nothing is recorded, stored, or uploaded.
 
 ## Quick start
 
-Requires Node.js `>=22.13.0`.
+Requires Node.js `>=22.19.0`.
 
 ```bash
 npm install

@@ -9,18 +9,29 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+import { unstable_startWorker } from "wrangler";
+
+// The bundle imports `cloudflare:` modules, which plain Node cannot load, so it
+// runs in workerd, the same runtime production uses.
+const worker = await unstable_startWorker({
+  config: fileURLToPath(new URL("../dist/server/wrangler.json", import.meta.url)),
+  dev: {
+    server: { hostname: "127.0.0.1", port: 0 },
+    inspector: false,
+    watch: false,
+    logLevel: "error",
+  },
+});
+
+test.after(() => worker.dispose());
 
 async function render(pathname) {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  // A unique query busts the module cache so each request gets a fresh worker.
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${pathname}`);
-  const { default: worker } = await import(workerUrl.href);
-
-  return worker.fetch(
-    new Request(`http://localhost${pathname}`, { headers: { accept: "text/html" } }),
-    { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
-    { waitUntil() {}, passThroughOnException() {} },
-  );
+  return worker.fetch(`http://localhost${pathname}`, {
+    headers: { accept: "text/html" },
+    redirect: "manual",
+  });
 }
 
 const LOCALE_CASES = [

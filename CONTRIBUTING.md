@@ -20,7 +20,7 @@ these issues are public. How reports are triaged is documented in
 
 ## Setting up
 
-Node.js `>=22.13.0` is required.
+Node.js `>=22.19.0` is required.
 
 ```bash
 npm install

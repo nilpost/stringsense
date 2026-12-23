@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v5
 
       # Node 22 is required: the unit tests rely on its built-in TypeScript
-      # stripping, and package.json pins `engines.node` to >=22.13.0.
+      # stripping, and package.json pins `engines.node` to >=22.19.0.
       - uses: actions/setup-node@v5
         with:
           node-version: "22"

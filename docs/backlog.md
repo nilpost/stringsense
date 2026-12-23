@@ -187,22 +187,19 @@ committing to this.
 
 **Effort.** Two hours.
 
-### 14. Clear the dev-dependency audit and keep it clear
+### 14. Keep the dependency audit clear
 
-`npm audit` reports 17 advisories (15 high) as of 2026-08-14. Every one is in a
-**development** dependency — `vite`, `wrangler`, `vinext`,
-`@cloudflare/vite-plugin` and their transitive packages. The only runtime
-dependencies are `react` and `react-dom`, both clean, and the deployed Worker
-ships no third-party code, so production is unaffected.
+`npm audit` reported 0 advisories as of 2026-12-23, after updating `react`,
+`vinext`, `vite`, `wrangler` and their transitive packages.
 
-They are still worth clearing: several are dev-server path-traversal and
-memory-disclosure issues that matter on a contributor's machine.
+Most build tools are listed as development dependencies, but `vinext` and
+`react-server-dom-webpack` are bundled into the deployed Worker, so advisories
+in those two can affect production. The `overrides` entry in `package.json`
+pins a patched `fflate`; remove it once `vinext` pulls one in by itself.
 
-**Fix.** Bump `vite` and `@cloudflare/vite-plugin` to current majors, which
-`npm audit fix --force` flags as breaking, and re-run the full suite. Then add
-Dependabot or Renovate so this does not accumulate again.
+**Fix.** Add Dependabot or Renovate so advisories do not accumulate again.
 
-**Effort.** Half a day, more if the vinext beta pins an older Vite.
+**Effort.** One hour.
 
 ### 15. Add visual regression coverage
 
